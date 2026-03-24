@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إتمام الدفع | Nurvito</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --brand: #9b7b5a;
+      --brand-dark: #7c5f43;
+      --line: #e7ddd0;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --warn-bg: #fff7ed;
+      --warn-text: #9a3412;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(155,123,90,0.08), transparent 22%),
+        linear-gradient(180deg, #fbf8f4 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(231,221,208,0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .top {
+      padding: 28px 28px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,246,241,0.95));
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--brand-dark);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .body {
+      padding: 28px;
+    }
+
+    .status {
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #ccebdc;
+    }
+
+    .status.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fed7aa;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .box h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--brand-dark);
+    }
+
+    .box p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .list {
+      margin: 0;
+      padding: 0 18px 0 0;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .footer {
+      padding: 0 28px 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--brand-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .top, .body, .footer {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <h1>إتمام الدفع</h1>
+        <p class="subtitle">
+          سيتم فتح نافذة الدفع الآمنة تلقائيًا خلال لحظات.
+        </p>
+      </div>
+
+      <div class="body">
+        <div id="status-ready" class="status ok">
+          جاري تجهيز عملية الدفع الآمنة…
+        </div>
+
+        <div id="status-missing" class="status warn hidden">
+          رابط الدفع غير مكتمل أو غير صالح.<br />
+          يرجى العودة إلى صفحة المنتج والمحاولة مرة أخرى.
+        </div>
+
+        <div class="box">
+          <h2>ماذا سيحدث الآن؟</h2>
+          <p>
+            بمجرد فتح نافذة الدفع، يمكنك إتمام عملية الشراء بأمان.
+          </p>
+        </div>
+
+        <div class="box">
+          <h2>ملاحظات سريعة</h2>
+          <ul class="list">
+            <li>هذه الصفحة مخصّصة للدفع الآمن فقط.</li>
+            <li>إذا لم يظهر نموذج الدفع، تأكد من أن رابط الدفع صحيح.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        Nurvito · Secure Checkout
+        <br />
+        <a class="mini" href="https://hadith.nurvito.com/">العودة إلى الموقع</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    Paddle.Initialize({
+      token: "live_e854607a488bbcda02e017bda2c"
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const transactionId = params.get("_ptxn");
+
+    if (!transactionId) {
+      document.getElementById("status-ready").classList.add("hidden");
+      document.getElementById("status-missing").classList.remove("hidden");
+    } else {
+      Paddle.Checkout.open({
+        transactionId: transactionId
+      });
+    }
+  </script>
+</body>
+</html>
